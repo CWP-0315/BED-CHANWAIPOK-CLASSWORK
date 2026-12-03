@@ -18,7 +18,7 @@ async function getPublisherById(req, res) {
 
     try {
         const publisher = await model.getPublisherById(publisherId);
-        if (!publisher) {
+        if (publisher === null) {
             return res.status(404).json({ error: 'Not found' });
         }
         res.status(200).json(publisher);

@@ -26,7 +26,7 @@ async function getPublisherById(publisherId) {
         const request = connection.request();
         request.input('id', publisherId);
         const result = await request.query('SELECT PublisherID, Name FROM Publisher WHERE PublisherID = @id');
-        return result.recordset[0];
+        return result.recordset[0] || null;
     } finally {
         if (connection) {
             try {

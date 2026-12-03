@@ -89,48 +89,6 @@ async function addBook(isbn, title, yearPublish, publisherId, bookCat, authorId)
     }
 }
 
-async function updatePublisherByID(publisherId, name) {
-    let connection;
-    try {
-        connection = await sql.connect(dbConfig);
-        const request = connection.request();
-        request.input('id', publisherId);
-        request.input('name', name);
-        const result = await request.query(
-            'UPDATE Publisher SET Name = @name OUTPUT INSERTED.* WHERE PublisherID = @id'
-        );
-        return result.recordset[0];
-    } finally {
-        if (connection) {
-            try {
-                await connection.close();
-            }
-            catch (closeErr) {
-                console.error('Error closing database connection:', closeErr);
-            }
-        }
-    }
-}
-
-async function delPublisherByID(publisherId) {
-    let connection;
-    try {
-        connection = await sql.connect(dbConfig);
-        const request = connection.request();
-        request.input('id', publisherId);
-        const result = await request.query('DELETE FROM Publisher WHERE PublisherID = @id');
-        return result.rowsAffected[0] > 0; // Return true if a row was deleted
-    } finally {
-        if (connection) {
-            try {
-                await connection.close();
-            }
-            catch (closeErr) {
-                console.error('Error closing database connection:', closeErr);
-            }
-        }
-    }
-}
 
 module.exports = {
     getAllBooks, getBookByISBN, addBook

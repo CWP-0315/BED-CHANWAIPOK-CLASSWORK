@@ -18,7 +18,7 @@ async function getBookCopy(req, res) {
 
   try {
     const bookCopy = await model.getBookCopy(isbn, copyNo);
-    if (!bookCopy) {
+    if (bookCopy === null) {
       return res.status(404).json({ error: 'Not found' });
     }
     res.status(200).json(bookCopy);
@@ -129,10 +129,10 @@ async function addBookCopy(req, res) {
   
   try {
     const book = await bookModel.getBookByISBN(value.isbn);
-    if (!book) return res.status(404).json({ error: 'Book not found' });
+    if (book === null) return res.status(404).json({ error: 'Book not found' });
 
     const isExist = await model.getBookCopy(value.isbn, value.copyNo);
-    if (isExist) return res.status(409).json({ error: 'Copy already exists' });
+    if (isExist !== null) return res.status(409).json({ error: 'Copy already exists' });
 
     const newCopy = await model.addBookCopy(value.isbn, value.copyNo, value.rentalRate);
     res.status(201).json(newCopy);

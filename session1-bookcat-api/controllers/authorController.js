@@ -18,7 +18,7 @@ async function getAuthorById(req, res) {
 
     try {
         const author = await model.getAuthorById(authorId);
-        if (!author) {
+        if (author === null) {
             return res.status(404).json({ error: 'Not found' });
         }
         res.status(200).json(author);
